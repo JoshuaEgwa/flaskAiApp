@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+
+{% block content %}
+    <h2>
+        Create speech
+    </h2>
+
+    {% if success %}
+        <p>
+            <b> You asked me:  </b>"{{create_speech_prompt}}"
+        </p>
+        <p> 
+            <b> How does this sound? </b> 
+        </p>
+        <audio controls>
+            <source src ="{{ createspeechresponse }}" type="audio/mpeg">
+        </audio>
+        
+    {% else %}  
+        {% for prompt in form.prompt.errors %}
+            <div class="flash">{{ prompt_error}}</div>
+        {% endfor %}
+
+        <form action="{{ url_for('createspeech.createspeech')}}" method=post>
+            {{ form.prompt.label }}
+            {{ form.prompt }}
+            {{ form.submit }}
+          
+            <p> It will likely take a few seconds for the audio.   </p>
+        </form>
+    {% endif %}
+
+{% endblock %}
