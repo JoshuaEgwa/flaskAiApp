@@ -7,21 +7,25 @@
 
     {% if success %}
         <p>
-            <b> You asked me:  </b>"{{create_speech_prompt}}"
+            <b> You asked me:  </b>"{{createspeechprompt}}"
         </p>
         <p> 
             <b> How does this sound? </b> 
         </p>
-        <audio controls>
-            <source src ="{{ createspeechresponse }}" type="audio/mpeg">
-        </audio>
+        <audio controls><source src ="{{createspeechresponse}}" type="audio/mpeg"></audio>
         
     {% else %}  
         {% for prompt in form.prompt.errors %}
-            <div class="flash">{{ prompt_error}}</div>
+            <div class="flash">{{ prompt}}</div>
         {% endfor %}
 
-        <form action="{{ url_for('createspeech.createspeech')}}" method=post>
+        <form action="{{ url_for('createspeech')}}" method=post>
+           
+            <!-- 
+            This form has no CSRF protection.  To add, see:
+            https://flask-wtf.readthedocs.io/en/0.15.x/csrf/
+            --> 
+           
             {{ form.prompt.label }}
             {{ form.prompt }}
             {{ form.submit }}
