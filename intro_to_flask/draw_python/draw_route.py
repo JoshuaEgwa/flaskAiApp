@@ -32,6 +32,7 @@ def drawme():
                     ]
                 )
                 revised_prompt = chat_response.choices[0].message.content.strip()
+                print(f"Revised prompt: {revised_prompt}")  # Debugging: Print the revised prompt
             except Exception as e:
                 revised_prompt = original_prompt  # Fallback
                 print(f"Error during prompt revision: {e}")
@@ -41,11 +42,11 @@ def drawme():
                 image_response = openai.Image.create(
                     model="dall-e-3",
                     prompt=revised_prompt,
-                    quality="standard",
                     size="1024x1024",
                     n=1,
                 )
                 display_image_url = image_response['data'][0]['url']
+                print(f"Generated image URL: {display_image_url}")  # Debugging: Print the image URL
             except Exception as e:
                 display_image_url = None
                 print(f"Error generating image: {e}")
